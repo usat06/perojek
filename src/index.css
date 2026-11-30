@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+:root {
+  --pb-bg: #15181c;
+  --pb-dot: #090b0d;
+  --pb-surface: #1e2329;
+  --pb-surface-alt: #262c34;
+  --pb-ink: #edf0f3;
+  --pb-muted: #9aa4b2;
+  --pb-border: #343b46;
+  --pb-accent: #ea580c;
+  --pb-timer: #1f242b;
+  --pb-stat: #1e293b;
+  --font-display: "Barlow Condensed", "Oswald", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--pb-bg);
+  background-image:
+    radial-gradient(circle at center, var(--pb-dot) 2.2px, transparent 2.8px),
+    radial-gradient(circle at center, rgba(255, 255, 255, 0.03) 2.2px, transparent 2.8px);
+  background-size: 24px 24px;
+  background-position: 0 0, 0 1px;
+  color: var(--pb-ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.4;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tab {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.steel-card {
+  background: var(--pb-surface);
+  border: 2px solid var(--pb-border);
+  border-radius: 10px;
+  box-shadow:
+    0 10px 24px -6px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.editable-field {
+  outline: none;
+  border-radius: 4px;
+  transition: background-color 150ms ease, box-shadow 150ms ease;
+}
+
+body:not(.locked) .editable-field:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.editable-field:focus {
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 0 0 2px var(--pb-accent);
+}
+
+.speaker-grille {
+  background-color: #111418;
+  background-image: radial-gradient(#060708 2px, transparent 2.5px);
+  background-size: 8px 8px;
+  border: 1.5px solid #2d343e;
+}
+
+.tactical-checkbox {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border: 2px solid var(--pb-muted);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.25);
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.tactical-checkbox:hover {
+  border-color: var(--pb-accent);
+}
+
+.tactical-checkbox:checked {
+  background: var(--pb-accent);
+  border-color: var(--pb-accent);
+}
+
+.tactical-checkbox:checked::after {
+  content: "";
+  width: 9px;
+  height: 5px;
+  border-left: 2.2px solid #ffffff;
+  border-bottom: 2.2px solid #ffffff;
+  transform: rotate(-45deg) translate(1px, -1px);
+}
+
+/* Custom thin scrollbar for drawer */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 3px;
+}
+
+@media (max-width: 760px) {
+  html,
+  body,
+  #root {
+    overflow: auto;
+    height: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

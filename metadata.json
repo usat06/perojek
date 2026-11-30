@@ -1,0 +1,8 @@
+{
+  "name": "Layar Kerja — Pegboard Taktis",
+  "description": "Workspace pegboard interaktif bergaya industrial & taktis dengan timer fokus, target harian, kalender agenda, papan foto, dan catatan tempel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
